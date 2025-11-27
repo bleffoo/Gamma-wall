@@ -1,0 +1,5 @@
+{
+  "name": "WallAnalyst AI",
+  "description": "A sophisticated financial dashboard for analyzing options flow, Gamma Exposure (GEX), and Call/Put walls using Black-Scholes models.",
+  "requestFramePermissions": []
+}
