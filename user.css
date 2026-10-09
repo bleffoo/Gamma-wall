@@ -1,0 +1,453 @@
+/* ==========================================================================
+   user.css — Cassiopeia (Joomla 5)
+   Stile moderno ispirato a rototomsunsplash.com
+   Palette giallo / rosso / verde · Inter · card morbide · header sticky blur
+   Percorso: /media/templates/site/cassiopeia/css/user.css
+   (oppure /templates/cassiopeia/css/user.css se usi un template figlio)
+   ========================================================================== */
+
+/* Per il GDPR è meglio ospitare Inter in locale (@font-face) invece di Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --rt-yellow:       #ffc61a;
+  --rt-yellow-dark:  #e6a800;
+  --rt-yellow-soft:  #fff4c7;
+  --rt-red:          #c8281e;
+  --rt-red-dark:     #a31b13;
+  --rt-green:        #1d7a45;
+  --rt-green-dark:   #145c33;
+  --rt-ink:          #1c1b17;
+  --rt-ink-soft:     #55524a;
+  --rt-cream:        #fffaeb;
+  --rt-white:        #ffffff;
+
+  --rt-radius-sm:    12px;
+  --rt-radius:       20px;
+  --rt-radius-pill:  999px;
+
+  --rt-shadow-sm:    0 1px 2px rgba(28, 27, 23, .06), 0 4px 12px -4px rgba(28, 27, 23, .10);
+  --rt-shadow:       0 2px 6px rgba(28, 27, 23, .05), 0 14px 32px -14px rgba(28, 27, 23, .22);
+  --rt-shadow-lg:    0 4px 10px rgba(28, 27, 23, .06), 0 28px 48px -18px rgba(28, 27, 23, .30);
+
+  --rt-ease:         cubic-bezier(.2, .7, .2, 1);
+
+  /* Variabili native di Cassiopeia */
+  --cassiopeia-color-primary: var(--rt-red);
+  --cassiopeia-color-hover:   var(--rt-red-dark);
+  --cassiopeia-color-link:    var(--rt-red);
+  --cassiopeia-font-family-body:     "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cassiopeia-font-family-headings: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cassiopeia-font-weight-headings: 800;
+
+  /* Variabili Bootstrap 5 usate dal template */
+  --primary:   var(--rt-red);
+  --success:   var(--rt-green);
+  --warning:   var(--rt-yellow);
+  --body-color: var(--rt-ink);
+  --link-color: var(--rt-red);
+  --link-color-rgb: 200, 40, 30;
+  --link-hover-color: var(--rt-red-dark);
+  --link-hover-color-rgb: 163, 27, 19;
+  --border-radius: var(--rt-radius-sm);
+  --border-radius-lg: var(--rt-radius);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base e tipografia
+   -------------------------------------------------------------------------- */
+html { background-color: var(--rt-cream); }
+
+body {
+  font-family: var(--cassiopeia-font-family-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--rt-ink);
+  background-color: var(--rt-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+  font-family: var(--cassiopeia-font-family-headings);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+  color: var(--rt-ink);
+}
+
+h1, .h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2, .h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+h3, .h3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+
+.lead { font-weight: 500; color: var(--rt-ink-soft); }
+
+a {
+  color: var(--rt-red);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 2px;
+  transition: color .2s var(--rt-ease);
+}
+a:hover, a:focus-visible { color: var(--rt-red-dark); }
+
+::selection { background: var(--rt-yellow); color: var(--rt-ink); }
+
+:focus-visible {
+  outline: 3px solid var(--rt-yellow);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header sticky con effetto blur
+   -------------------------------------------------------------------------- */
+.container-header {
+  position: sticky !important;   /* sovrascrive position: relative !important della versione mobile */
+  top: 0;
+  z-index: 1030;
+  background: rgba(255, 250, 235, .72);
+  background-image: none;
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+          backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid rgba(28, 27, 23, .08);
+  box-shadow: 0 8px 24px -16px rgba(28, 27, 23, .25);
+  color: var(--rt-ink);
+}
+
+/* Fallback per browser senza backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .container-header { background: rgba(255, 250, 235, .97); }
+}
+
+/* Barra tricolore sotto l'header */
+.container-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--rt-yellow) 0 33.33%,
+    var(--rt-red)    33.33% 66.66%,
+    var(--rt-green)  66.66% 100%);
+  pointer-events: none;
+}
+
+/* Con la toolbar di amministrazione di Joomla in modalità frontend editing */
+body.admin-bar .container-header { top: 0; }
+
+.container-header .navbar-brand,
+.container-header .navbar-brand a {
+  color: var(--rt-ink);
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.container-header .navbar-brand:hover,
+.container-header .navbar-brand:focus { color: var(--rt-red); }
+.container-header .site-description { color: var(--rt-ink-soft); }
+
+.container-header .mod-menu,
+.container-header .mod-menu > li > a,
+.container-header .mod-menu > li > span,
+.container-header .mod-menu > li > button { color: var(--rt-ink); }
+
+.container-header .mod-menu > li > a,
+.container-header .mod-menu > li > button {
+  font-weight: 600;
+  font-size: .98rem;
+}
+
+/* Voci di menu a "pillola" al passaggio del mouse */
+@media (min-width: 992px) {
+  .container-header .metismenu.mod-menu .metismenu-item {
+    padding: .35em .9em;
+    margin: .25em .1em;
+    border-radius: var(--rt-radius-pill);
+    transition: background-color .2s var(--rt-ease);
+  }
+  .container-header .metismenu.mod-menu .metismenu-item:hover,
+  .container-header .metismenu.mod-menu .metismenu-item.active {
+    background-color: var(--rt-yellow);
+  }
+  /* rimuove la sottolineatura originale di Cassiopeia */
+  .container-header .mod-menu > li::after,
+  .container-header .metismenu > li > a::after,
+  .container-header .metismenu > li > button::before { display: none; }
+}
+
+.container-header .metismenu.mod-menu .metismenu-item.active > a,
+.container-header .metismenu.mod-menu .metismenu-item > a:hover,
+.container-header .metismenu.mod-menu .metismenu-item > button:hover { text-decoration: none; }
+
+/* Sottomenu */
+.container-header .metismenu.mod-menu .mm-collapse {
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  border: 1px solid rgba(28, 27, 23, .06);
+  border-radius: var(--rt-radius-sm);
+  box-shadow: var(--rt-shadow);
+  padding: .4rem;
+  overflow: hidden;
+}
+.container-header .metismenu.mod-menu .mm-collapse .metismenu-item {
+  border-radius: 10px;
+}
+
+/* Pulsante hamburger mobile */
+.container-header .navbar-toggler {
+  color: var(--rt-ink);
+  border: 2px solid var(--rt-ink);
+  border-radius: var(--rt-radius-pill);
+  padding: .4rem .9rem;
+}
+.container-header .navbar-toggler:hover { background: var(--rt-yellow); }
+
+/* Menu mobile aperto */
+@media (max-width: 991.98px) {
+  .container-header .navbar-collapse.show,
+  .container-header .navbar-collapse.collapsing {
+    padding: .75rem 0 1rem;
+  }
+}
+
+/* Ricerca nell'header */
+.container-header .mod-finder,
+.container-header .mod-finder a:not(.jmodedit) { color: var(--rt-ink); }
+
+/* --------------------------------------------------------------------------
+   4. Pulsanti arrotondati
+   -------------------------------------------------------------------------- */
+.btn {
+  --btn-border-radius: var(--rt-radius-pill);
+  border-radius: var(--rt-radius-pill);
+  padding: .7rem 1.6rem;
+  font-weight: 700;
+  letter-spacing: .005em;
+  line-height: 1.2;
+  border-width: 2px;
+  transition: transform .2s var(--rt-ease), box-shadow .2s var(--rt-ease),
+              background-color .2s var(--rt-ease), color .2s var(--rt-ease),
+              border-color .2s var(--rt-ease);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(28, 27, 23, .45); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn:focus-visible { outline: 3px solid var(--rt-yellow); outline-offset: 3px; box-shadow: none; }
+
+.btn-sm, .btn-group-sm > .btn { padding: .4rem 1rem; }
+.btn-lg, .btn-group-lg > .btn { padding: .95rem 2.2rem; font-size: 1.1rem; }
+
+/* Principale: rosso */
+.btn-primary {
+  --btn-bg: var(--rt-red); --btn-border-color: var(--rt-red); --btn-color: #fff;
+  --btn-hover-bg: var(--rt-red-dark); --btn-hover-border-color: var(--rt-red-dark); --btn-hover-color: #fff;
+  --btn-active-bg: var(--rt-red-dark); --btn-active-border-color: var(--rt-red-dark);
+  background-color: var(--rt-red);
+  border-color: var(--rt-red);
+  color: #fff;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--rt-red-dark);
+  border-color: var(--rt-red-dark);
+  color: #fff;
+}
+
+/* Secondario: giallo con testo scuro */
+.btn-secondary, .btn-warning {
+  --btn-bg: var(--rt-yellow); --btn-border-color: var(--rt-yellow); --btn-color: var(--rt-ink);
+  --btn-hover-bg: var(--rt-yellow-dark); --btn-hover-border-color: var(--rt-yellow-dark); --btn-hover-color: var(--rt-ink);
+  background-color: var(--rt-yellow);
+  border-color: var(--rt-yellow);
+  color: var(--rt-ink);
+}
+.btn-secondary:hover, .btn-secondary:focus,
+.btn-warning:hover, .btn-warning:focus {
+  background-color: var(--rt-yellow-dark);
+  border-color: var(--rt-yellow-dark);
+  color: var(--rt-ink);
+}
+
+/* Successo: verde */
+.btn-success {
+  --btn-bg: var(--rt-green); --btn-border-color: var(--rt-green); --btn-color: #fff;
+  --btn-hover-bg: var(--rt-green-dark); --btn-hover-border-color: var(--rt-green-dark); --btn-hover-color: #fff;
+  background-color: var(--rt-green);
+  border-color: var(--rt-green);
+  color: #fff;
+}
+.btn-success:hover, .btn-success:focus { background-color: var(--rt-green-dark); border-color: var(--rt-green-dark); color: #fff; }
+
+/* Outline */
+.btn-outline-primary { --btn-color: var(--rt-red); --btn-border-color: var(--rt-red); --btn-hover-bg: var(--rt-red); --btn-hover-border-color: var(--rt-red); --btn-hover-color: #fff; }
+.btn-outline-success { --btn-color: var(--rt-green); --btn-border-color: var(--rt-green); --btn-hover-bg: var(--rt-green); --btn-hover-border-color: var(--rt-green); --btn-hover-color: #fff; }
+.btn-outline-dark    { --btn-color: var(--rt-ink);   --btn-border-color: var(--rt-ink);   --btn-hover-bg: var(--rt-ink);   --btn-hover-border-color: var(--rt-ink);   --btn-hover-color: #fff; }
+
+/* "Leggi tutto" dei blog */
+.readmore .btn, .readmore a.btn { padding: .5rem 1.3rem; }
+
+/* Back to top */
+.back-to-top-link {
+  border-radius: var(--rt-radius-pill);
+  background: var(--rt-yellow);
+  color: var(--rt-ink);
+  border: 0;
+  padding: .7em .9em;
+  box-shadow: var(--rt-shadow);
+}
+.back-to-top-link:hover, .back-to-top-link:focus { background: var(--rt-red); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   5. Card prodotto con ombre morbide
+   Funziona su: .card, articoli blog, newsflash e sulla classe utility .product-card
+   -------------------------------------------------------------------------- */
+.card,
+.product-card,
+.blog-item,
+.newsflash-horiz li,
+.com-content-category-blog__item .blog-item {
+  background: var(--rt-white);
+  border: 0;
+  border-radius: var(--rt-radius);
+  box-shadow: var(--rt-shadow-sm);
+  overflow: hidden;
+  transition: transform .35s var(--rt-ease), box-shadow .35s var(--rt-ease);
+}
+
+.card:hover,
+.product-card:hover,
+.blog-item:hover,
+.newsflash-horiz li:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--rt-shadow-lg);
+}
+
+.card-body, .product-card .card-body { padding: 1.5rem; }
+.card-title { font-weight: 800; letter-spacing: -.015em; }
+.card-header, .card-footer { background: transparent; border-color: rgba(28, 27, 23, .06); }
+
+/* Cassiopeia "boxed": rimuove il filetto superiore e usa le nostre ombre */
+.boxed .blog-item {
+  box-shadow: var(--rt-shadow-sm);
+  background-color: var(--rt-white);
+}
+.boxed .blog-item:hover { box-shadow: var(--rt-shadow-lg); }
+.boxed .blog-item .item-content { padding: 1.5rem; }
+
+/* Immagini con zoom soft */
+.card-img-top, .blog-item .item-image img, .product-card img {
+  transition: transform .6s var(--rt-ease);
+}
+.card:hover .card-img-top,
+.blog-item:hover .item-image img,
+.product-card:hover img { transform: scale(1.05); }
+.blog-item .item-image, .card > a:first-child { overflow: hidden; display: block; }
+.blog-item .item-image { margin: 0; border-radius: var(--rt-radius) var(--rt-radius) 0 0; }
+
+/* Badge prezzo / etichetta (usa: <span class="product-price">€ 29,00</span>) */
+.product-price {
+  display: inline-block;
+  padding: .3rem .9rem;
+  font-weight: 800;
+  background: var(--rt-yellow);
+  color: var(--rt-ink);
+  border-radius: var(--rt-radius-pill);
+}
+.product-badge {
+  display: inline-block;
+  padding: .25rem .75rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--rt-green);
+  border-radius: var(--rt-radius-pill);
+}
+.product-badge--sale { background: var(--rt-red); }
+
+/* Info articolo */
+.article-info, .article-info dd { color: var(--rt-ink-soft); font-size: .9rem; }
+.badge { border-radius: var(--rt-radius-pill); padding: .4em .8em; }
+
+/* --------------------------------------------------------------------------
+   6. Moduli, form, paginazione, tab
+   -------------------------------------------------------------------------- */
+.form-control, .form-select, .custom-select, .input-group-text {
+  border: 2px solid rgba(28, 27, 23, .12);
+  border-radius: var(--rt-radius-sm);
+  background-color: var(--rt-white);
+  padding: .7rem 1rem;
+}
+.form-control:focus, .form-select:focus, .custom-select:focus {
+  border-color: var(--rt-yellow-dark);
+  box-shadow: 0 0 0 .25rem rgba(255, 198, 26, .35);
+}
+.input-group > .form-control:not(:last-child) { border-radius: var(--rt-radius-pill) 0 0 var(--rt-radius-pill); padding-left: 1.25rem; }
+.input-group > .btn:last-child { border-radius: 0 var(--rt-radius-pill) var(--rt-radius-pill) 0; }
+
+.pagination { gap: .35rem; justify-content: center; }
+.page-link, .page-item:first-child .page-link, .page-item:last-child .page-link {
+  border: 0;
+  border-radius: var(--rt-radius-pill);
+  min-width: 2.6rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--rt-ink);
+  background: var(--rt-white);
+  box-shadow: var(--rt-shadow-sm);
+}
+.page-item:not(:first-child) .page-link { margin-left: 0; }
+.page-link:hover { background: var(--rt-yellow-soft); color: var(--rt-ink); }
+.page-item.active .page-link { background: var(--rt-red); color: #fff; }
+
+.nav.nav-tabs { background: transparent; border: 0; box-shadow: none; gap: .4rem; }
+.nav.nav-tabs .nav-link { border-radius: var(--rt-radius-pill); box-shadow: none; padding: .55rem 1.2rem; font-weight: 600; color: var(--rt-ink); }
+.nav.nav-tabs .nav-link.active { background: var(--rt-red); color: #fff; box-shadow: none; }
+.nav.nav-tabs .nav-link.active::after { display: none; }
+.nav-tabs + .tab-content { border: 0; border-radius: var(--rt-radius); box-shadow: var(--rt-shadow-sm); }
+
+.alert { border: 0; border-radius: var(--rt-radius-sm); }
+.breadcrumb { background: transparent; font-size: .9rem; }
+.table { --table-bg: transparent; }
+
+/* Banner / hero */
+.container-banner .banner-overlay .overlay { background: linear-gradient(180deg, rgba(28, 27, 23, .25), rgba(28, 27, 23, .7)); }
+.container-banner img { border-radius: var(--rt-radius); }
+
+/* --------------------------------------------------------------------------
+   7. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+  position: relative;
+  margin-top: 4rem;
+  color: #f6f1de;
+  background: var(--rt-ink);
+  background-image: none;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--rt-yellow) 0 33.33%,
+    var(--rt-red)    33.33% 66.66%,
+    var(--rt-green)  66.66% 100%);
+}
+.footer a:not(.btn), .footer .btn-link { color: var(--rt-yellow); }
+.footer a:not(.btn):hover, .footer a:not(.btn):focus, .footer .btn-link:hover { color: #fff; }
+.footer .metismenu.mod-menu .mm-collapse { background: var(--rt-ink); }
+
+/* --------------------------------------------------------------------------
+   8. Accessibilità: riduci il movimento
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+  .card:hover, .product-card:hover, .blog-item:hover, .btn:hover { transform: none; }
+}
